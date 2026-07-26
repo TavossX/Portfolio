@@ -44,6 +44,8 @@
     <link rel="icon" type="image/x-icon" href="/static/favicon.ico" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/script.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/i18n.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
@@ -56,6 +58,11 @@
   <body
     class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-50 transition-colors duration-300"
   >
+    <!-- Language Transition Overlay -->
+    <div id="lang-overlay" class="fixed inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+      <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-primary dark:border-secondary"></div>
+    </div>
+
     <!-- Navbar -->
     <nav
       class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md z-50 shadow-sm"
@@ -75,26 +82,34 @@
           <a
             href="#home"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.home"
             >Início</a
           >
           <a
             href="#about"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.about"
             >Sobre</a
           >
           <a
             href="#projects"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.projects"
             >Projetos</a
           >
           <a
             href="#contact"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.contact"
             >Contato</a
           >
         </div>
 
         <div class="flex items-center space-x-4">
+          <div class="flex items-center space-x-2 border-r border-gray-300 dark:border-gray-600 pr-4 mr-2">
+            <button id="lang-br" class="text-xl transition-all duration-300 opacity-100 scale-110 focus:outline-none" title="Português">🇧🇷</button>
+            <button id="lang-en" class="text-xl transition-all duration-300 opacity-50 focus:outline-none" title="English">🇺🇸</button>
+          </div>
           <button
             id="theme-toggle"
             class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -120,21 +135,25 @@
           <a
             href="#home"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.home"
             >Início</a
           >
           <a
             href="#about"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.about"
             >Sobre</a
           >
           <a
             href="#projects"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.projects"
             >Projetos</a
           >
           <a
             href="#contact"
             class="nav-link hover:text-primary dark:hover:text-secondary"
+            data-i18n="nav.contact"
             >Contato</a
           >
         </div>
@@ -150,17 +169,17 @@
         <div class="flex flex-col md:flex-row items-center">
           <div class="md:w-1/2 mb-12 md:mb-0" data-aos="fade-right">
             <h1 class="text-4xl md:text-6xl font-bold mb-6">
-              Olá, meu nome é
+              <span data-i18n="hero.hello">Olá, meu nome é</span>
               <span class="text-primary dark:text-secondary"
                 >Otavio Martins</span
               >
             </h1>
             <h2 class="text-2xl md:text-3xl font-semibold mb-8">
-              Desenvolvedor
-              <span class="text-primary dark:text-secondary">Front End</span>
-              da STi3
+              <span data-i18n="hero.role1">Desenvolvedor</span>
+              <span class="text-primary dark:text-secondary" data-i18n="hero.role2">Front End</span>
+              <span data-i18n="hero.role3">da STi3</span>
             </h2>
-            <p class="text-lg mb-8 max-w-lg">
+            <p class="text-lg mb-8 max-w-lg" data-i18n="hero.description">
               Transformo ideias em experiências digitais incríveis com foco em
               performance, acessibilidade e design moderno.
             </p>
@@ -168,12 +187,14 @@
               <a
                 href="#contact"
                 class="bg-primary dark:bg-secondary text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary shadow-lg hover:shadow-xl"
+                data-i18n="hero.btn.talk"
               >
                 Vamos conversar
               </a>
               <a
                 href="#projects"
                 class="border-2 border-primary dark:border-secondary text-primary dark:text-secondary px-6 py-3 rounded-lg font-medium hover:bg-primary/10 dark:hover:bg-secondary/10 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+                data-i18n="hero.btn.projects"
               >
                 Meus projetos
               </a>
@@ -202,7 +223,7 @@
           class="text-3xl md:text-4xl font-bold text-center mb-16"
           data-aos="fade-up"
         >
-          Sobre <span class="text-primary dark:text-secondary">mim</span>
+          <span data-i18n="about.title1">Sobre</span> <span class="text-primary dark:text-secondary" data-i18n="about.title2">mim</span>
         </h2>
 
         <div class="flex flex-col md:flex-row items-center gap-12">
@@ -215,22 +236,22 @@
           </div>
 
           <div class="md:w-1/2" data-aos="fade-left">
-            <h3 class="text-2xl font-semibold mb-4">
+            <h3 class="text-2xl font-semibold mb-4" data-i18n="about.subtitle">
               Desenvolvedor Front-end apaixonado por criar experiências digitais
             </h3>
-            <p class="mb-6 text-gray-700 dark:text-gray-300">
+            <p class="mb-6 text-gray-700 dark:text-gray-300" data-i18n="about.p1">
               Com 3 anos de experiência em desenvolvimento web, me especializei
               em criar interfaces modernas, responsivas e acessíveis. Minha
               abordagem combina design atrativo com código limpo e eficiente.
             </p>
-            <p class="mb-6 text-gray-700 dark:text-gray-300">
+            <p class="mb-6 text-gray-700 dark:text-gray-300" data-i18n="about.p2">
               Acredito que a tecnologia deve ser inclusiva e estou sempre
               buscando aprender novas formas de melhorar a experiência do
               usuário em meus projetos.
             </p>
 
             <div class="mb-8">
-              <h4 class="text-xl font-semibold mb-4">Minhas habilidades</h4>
+              <h4 class="text-xl font-semibold mb-4" data-i18n="about.skills">Minhas habilidades</h4>
               <div class="flex flex-wrap gap-3">
                 <span
                   class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
@@ -273,7 +294,7 @@
               class="inline-flex items-center text-primary dark:text-secondary font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors hover:scale-105"
             >
               <i data-feather="download" class="mr-2"></i>
-              Baixar currículo (PDF)
+              <span data-i18n="about.resume">Baixar currículo (PDF)</span>
             </a>
           </div>
         </div>
@@ -287,12 +308,13 @@
           class="text-3xl md:text-4xl font-bold text-center mb-4"
           data-aos="fade-up"
         >
-          Meus <span class="text-primary dark:text-secondary">projetos</span>
+          <span data-i18n="projects.title1">Meus</span> <span class="text-primary dark:text-secondary" data-i18n="projects.title2">projetos</span>
         </h2>
         <p
           class="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-16"
           data-aos="fade-up"
           data-aos-delay="100"
+          data-i18n="projects.subtitle"
         >
           Alguns dos projetos que desenvolvi para aplicar e aprimorar minhas
           habilidades.
@@ -331,8 +353,8 @@
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">E-commerce PHP</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p1.title">E-commerce PHP</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p1.desc">
                 E-commerce feito em parceria com a Artes da Fabi, uma empresa de
                 artesanados em madeira da minha região.
               </p>
@@ -390,8 +412,8 @@
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">CodeLab</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p2.title">CodeLab</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p2.desc">
                 Quiz Gamificado inspirado no Duolingo, com foco em ensinar
                 linguagens de programação de forma divertida e descontraída no
                 dia-dia.
@@ -449,8 +471,8 @@
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">Pizzaria</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p3.title">Pizzaria</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p3.desc">
                 Landing Page moderna, profissional e atrativa para restaurante/pizzaria, focada na melhor experiência para o cliente.
               </p>
               <div class="flex flex-wrap gap-2">
@@ -502,8 +524,8 @@
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">Stranger Things</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p4.title">Stranger Things</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p4.desc">
                 Landing Page temática inspirada na famosa série da Netflix, com foco em design imersivo e UI estilizada.
               </p>
               <div class="flex flex-wrap gap-2">
@@ -551,8 +573,8 @@
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">ClimaTempo</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p5.title">ClimaTempo</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p5.desc">
                 Aplicação de previsão do tempo em tempo real, realizando consumo da API OpenWeatherMap de forma dinâmica.
               </p>
               <div class="flex flex-wrap gap-2">
@@ -608,8 +630,8 @@
               </div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">BiraSoccer</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4">
+              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p6.title">BiraSoccer</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p6.desc">
                 Plataforma interativa dedicada ao futebol, com placares, notícias e informações focadas no mundo dos esportes.
               </p>
               <div class="flex flex-wrap gap-2">
@@ -637,7 +659,7 @@
             rel="noopener noreferrer"
             class="inline-flex items-center text-primary dark:text-secondary font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all hover:scale-105 group"
           >
-            Ver mais no GitHub
+            <span data-i18n="projects.more">Ver mais no GitHub</span>
             <i
               data-feather="arrow-right"
               class="ml-2 group-hover:translate-x-1 transition-transform"
@@ -654,12 +676,13 @@
           class="text-3xl md:text-4xl font-bold text-center mb-4"
           data-aos="fade-up"
         >
-          Vamos <span class="text-primary dark:text-secondary">conversar</span>
+          <span data-i18n="contact.title1">Vamos</span> <span class="text-primary dark:text-secondary" data-i18n="contact.title2">conversar</span>
         </h2>
         <p
           class="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-16"
           data-aos="fade-up"
           data-aos-delay="100"
+          data-i18n="contact.subtitle"
         >
           Estou disponível para oportunidades de trabalho freelance ou
           colaborações. Entre em contato!
@@ -714,7 +737,7 @@
             data-aos-delay="200"
           >
             <div class="bg-gray-100 dark:bg-gray-700 p-8 rounded-xl shadow-lg">
-              <h3 class="text-xl font-semibold mb-6">
+              <h3 class="text-xl font-semibold mb-6" data-i18n="contact.other">
                 Outras formas de contato
               </h3>
 
@@ -729,7 +752,7 @@
                     ></i>
                   </div>
                   <div>
-                    <h4 class="font-medium mb-1">E-mail</h4>
+                    <h4 class="font-medium mb-1" data-i18n="contact.email">E-mail</h4>
                     <a
                       href="mailto:otaviomficho@gmail.com"
                       class="text-gray-600 dark:text-gray-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
@@ -798,7 +821,7 @@
               <span class="mr-2">OM</span>
               <span>Otavio Martins</span>
             </a>
-            <p class="mt-2 text-sm">Desenvolvedor Front-end</p>
+            <p class="mt-2 text-sm" data-i18n="footer.role">Desenvolvedor Front-end</p>
           </div>
 
           <div class="flex space-x-6">
@@ -831,7 +854,7 @@
         </div>
 
         <div class="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
-          <p>&copy; 2025 Otavio Martins. Todos os direitos reservados.</p>
+          <p data-i18n="footer.rights">&copy; 2025 Otavio Martins. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>
