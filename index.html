@@ -1,927 +1,1135 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Otavio Martins | Desenvolvedor Front-end</title>
+    <title>Otavio Martins — Desenvolvedor Full Stack</title>
     <meta
       name="description"
-      content="Portfólio profissional de Otavio Martins, desenvolvedor front-end especializado em React, JavaScript e UI/UX modernos."
+      content="Portfólio de Otavio Martins, desenvolvedor full stack em Jaú, SP. Interfaces em React e TypeScript, APIs em Node.js e .NET, do front-end ao back-end."
     />
+    <meta name="theme-color" content="#13080C" />
+    <link rel="canonical" href="https://otavio-martins.netlify.app/" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://otavio-martins.netlify.app/" />
-    <meta
-      property="og:title"
-      content="Otavio Martins | Desenvolvedor Front-end"
-    />
+    <meta property="og:title" content="Otavio Martins — Desenvolvedor Full Stack" />
     <meta
       property="og:description"
-      content="Portfólio profissional de Otavio Martins, desenvolvedor front-end especializado em React, JavaScript e UI/UX modernos."
+      content="Portfólio de Otavio Martins, desenvolvedor full stack em Jaú, SP. Interfaces em React e TypeScript, APIs em Node.js e .NET, do front-end ao back-end."
     />
-    <meta
-      property="og:image"
-      content="https://otavio-martins.netlify.app/static/og-image.jpg"
-    />
+    <meta property="og:image" content="https://otavio-martins.netlify.app/img/opt/og-image.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://otavio-martins.netlify.app/" />
-    <meta
-      name="twitter:title"
-      content="Otavio Martins | Desenvolvedor Front-end"
-    />
+    <meta name="twitter:title" content="Otavio Martins — Desenvolvedor Full Stack" />
     <meta
       name="twitter:description"
-      content="Portfólio profissional de Otavio Martins, desenvolvedor front-end especializado em React, JavaScript e UI/UX modernos."
+      content="Portfólio de Otavio Martins, desenvolvedor full stack em Jaú, SP. Interfaces em React e TypeScript, APIs em Node.js e .NET, do front-end ao back-end."
     />
-    <meta
-      name="twitter:image"
-      content="https://otavio-martins.netlify.app/static/og-image.jpg"
-    />
+    <meta name="twitter:image" content="https://otavio-martins.netlify.app/img/opt/og-image.jpg" />
 
-    <link rel="icon" type="image/x-icon" href="/static/favicon.ico" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/script.js"></script>
-    <script src="js/translations.js"></script>
-    <script src="js/i18n.js"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
     />
-  </head>
-  <body
-    class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-50 transition-colors duration-300"
-  >
-    <!-- Language Transition Overlay -->
-    <div id="lang-overlay" class="fixed inset-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-      <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-primary dark:border-secondary"></div>
-    </div>
-
-    <!-- Navbar -->
-    <nav
-      class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md z-50 shadow-sm"
-    >
-      <div
-        class="container mx-auto px-6 py-4 flex justify-between items-center"
-      >
-        <a
-          href="#home"
-          class="text-2xl font-bold text-primary dark:text-secondary flex items-center"
-        >
-          <span class="mr-2">OM</span>
-          <span class="hidden md:inline">Otavio Martins</span>
-        </a>
-
-        <div class="hidden md:flex space-x-8">
-          <a
-            href="#home"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.home"
-            >Início</a
-          >
-          <a
-            href="#about"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.about"
-            >Sobre</a
-          >
-          <a
-            href="#projects"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.projects"
-            >Projetos</a
-          >
-          <a
-            href="#contact"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.contact"
-            >Contato</a
-          >
-        </div>
-
-        <div class="flex items-center space-x-4">
-          <div class="flex items-center space-x-2 border-r border-gray-300 dark:border-gray-600 pr-4 mr-2">
-            <button id="lang-br" class="text-xl transition-all duration-300 opacity-100 scale-110 focus:outline-none" title="Português">🇧🇷</button>
-            <button id="lang-en" class="text-xl transition-all duration-300 opacity-50 focus:outline-none" title="English">🇺🇸</button>
-          </div>
-          <button
-            id="theme-toggle"
-            class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <i data-feather="moon" class="hidden dark:block"></i>
-            <i data-feather="sun" class="dark:hidden"></i>
-          </button>
-          <button
-            class="md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            id="mobile-menu-button"
-          >
-            <i data-feather="menu"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden absolute top-full left-0 right-0 bg-white dark:bg-gray-800 shadow-lg"
-      >
-        <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
-          <a
-            href="#home"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.home"
-            >Início</a
-          >
-          <a
-            href="#about"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.about"
-            >Sobre</a
-          >
-          <a
-            href="#projects"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.projects"
-            >Projetos</a
-          >
-          <a
-            href="#contact"
-            class="nav-link hover:text-primary dark:hover:text-secondary"
-            data-i18n="nav.contact"
-            >Contato</a
-          >
-        </div>
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section
-      id="home"
-      class="min-h-screen flex items-center bg-gradient-hero pt-20"
-    >
-      <div class="container mx-auto px-6 py-20">
-        <div class="flex flex-col md:flex-row items-center">
-          <div class="md:w-1/2 mb-12 md:mb-0" data-aos="fade-right">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6">
-              <span data-i18n="hero.hello">Olá, meu nome é</span>
-              <span class="text-primary dark:text-secondary"
-                >Otavio Martins</span
-              >
-            </h1>
-            <h2 class="text-2xl md:text-3xl font-semibold mb-8">
-              <span data-i18n="hero.role1">Desenvolvedor</span>
-              <span class="text-primary dark:text-secondary" data-i18n="hero.role2">Front End</span>
-              <span data-i18n="hero.role3">da STi3</span>
-            </h2>
-            <p class="text-lg mb-8 max-w-lg" data-i18n="hero.description">
-              Transformo ideias em experiências digitais incríveis com foco em
-              performance, acessibilidade e design moderno.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                class="bg-primary dark:bg-secondary text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary shadow-lg hover:shadow-xl"
-                data-i18n="hero.btn.talk"
-              >
-                Vamos conversar
-              </a>
-              <a
-                href="#projects"
-                class="border-2 border-primary dark:border-secondary text-primary dark:text-secondary px-6 py-3 rounded-lg font-medium hover:bg-primary/10 dark:hover:bg-secondary/10 hover:scale-105 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
-                data-i18n="hero.btn.projects"
-              >
-                Meus projetos
-              </a>
-            </div>
-          </div>
-          <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
-            <div class="relative">
-              <div
-                class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-primary/10 dark:bg-secondary/10 absolute -z-10 top-6 left-6"
-              ></div>
-              <img
-                src="/142022230.jpg"
-                alt="Foto de Otavio Martins"
-                class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-xl"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-6">
-        <h2
-          class="text-3xl md:text-4xl font-bold text-center mb-16"
-          data-aos="fade-up"
-        >
-          <span data-i18n="about.title1">Sobre</span> <span class="text-primary dark:text-secondary" data-i18n="about.title2">mim</span>
-        </h2>
-
-        <div class="flex flex-col md:flex-row items-center gap-12">
-          <div class="md:w-1/2" data-aos="fade-right">
-            <img
-              src="./SVG/curriculo.svg"
-              alt="Otavio trabalhando"
-              class="rounded-xl shadow-lg w-full"
-            />
-          </div>
-
-          <div class="md:w-1/2" data-aos="fade-left">
-            <h3 class="text-2xl font-semibold mb-4" data-i18n="about.subtitle">
-              Desenvolvedor Front-end apaixonado por criar experiências digitais
-            </h3>
-            <p class="mb-6 text-gray-700 dark:text-gray-300" data-i18n="about.p1">
-              Com 3 anos de experiência em desenvolvimento web, me especializei
-              em criar interfaces modernas, responsivas e acessíveis. Minha
-              abordagem combina design atrativo com código limpo e eficiente.
-            </p>
-            <p class="mb-6 text-gray-700 dark:text-gray-300" data-i18n="about.p2">
-              Acredito que a tecnologia deve ser inclusiva e estou sempre
-              buscando aprender novas formas de melhorar a experiência do
-              usuário em meus projetos.
-            </p>
-
-            <div class="mb-8">
-              <h4 class="text-xl font-semibold mb-4" data-i18n="about.skills">Minhas habilidades</h4>
-              <div class="flex flex-wrap gap-3">
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >JavaScript</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >React</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >TypeScript</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >Tailwind CSS</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >Git</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >UI/UX</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >Chakra UI</span
-                >
-                <span
-                  class="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-sm"
-                  >Paralax Scrolling</span
-                >
-              </div>
-            </div>
-
-            <a
-              href="./img/Otavio Martins Ficho - FrontEnd.pdf"
-              download
-              class="inline-flex items-center text-primary dark:text-secondary font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors hover:scale-105"
-            >
-              <i data-feather="download" class="mr-2"></i>
-              <span data-i18n="about.resume">Baixar currículo (PDF)</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-gray-100 dark:bg-gray-900">
-      <div class="container mx-auto px-6">
-        <h2
-          class="text-3xl md:text-4xl font-bold text-center mb-4"
-          data-aos="fade-up"
-        >
-          <span data-i18n="projects.title1">Meus</span> <span class="text-primary dark:text-secondary" data-i18n="projects.title2">projetos</span>
-        </h2>
-        <p
-          class="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-16"
-          data-aos="fade-up"
-          data-aos-delay="100"
-          data-i18n="projects.subtitle"
-        >
-          Alguns dos projetos que desenvolvi para aplicar e aprimorar minhas
-          habilidades.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Project 1 -->
-          <div
-            class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-            data-aos="fade-up"
-          >
-            <div class="relative">
-              <img
-                src="./img/ArtesDaFabi.png"
-                alt="Projeto E-commerce"
-                class="w-full h-48 object-cover"
-                loading="lazy"
-              />
-              <div
-                class="project-overlay absolute inset-0 bg-primary/90 dark:bg-secondary/90 flex flex-col justify-center items-center opacity-0 transition-all duration-300"
-              >
-                <div class="flex space-x-4">
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="external-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p1.title">E-commerce PHP</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p1.desc">
-                E-commerce feito em parceria com a Artes da Fabi, uma empresa de
-                artesanados em madeira da minha região.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >PHP</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >HTML</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >CSS</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >MYSQL</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div
-            class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <div class="relative">
-              <img
-                src="./img/Group 2.jpg"
-                alt="CodeLab"
-                class="w-full h-48 object-cover"
-                loading="lazy"
-              />
-              <div
-                class="project-overlay absolute inset-0 bg-primary/90 dark:bg-secondary/90 flex flex-col justify-center items-center opacity-0 transition-all duration-300"
-              >
-                <div class="flex space-x-4">
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="external-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p2.title">CodeLab</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p2.desc">
-                Quiz Gamificado inspirado no Duolingo, com foco em ensinar
-                linguagens de programação de forma divertida e descontraída no
-                dia-dia.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >C# .Net</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >Html</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >Tailwind CSS</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >MySql</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4: Pizzaria -->
-          <div
-            class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-            data-aos="fade-up"
-          >
-            <div class="relative">
-              <img
-                src="./img/Pizzaria.png"
-                alt="Pizzaria Landing Page"
-                class="w-full h-48 object-cover"
-                loading="lazy"
-              />
-              <div
-                class="project-overlay absolute inset-0 bg-primary/90 dark:bg-secondary/90 flex flex-col justify-center items-center opacity-0 transition-all duration-300"
-              >
-                <div class="flex space-x-4">
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="external-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p3.title">Pizzaria</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p3.desc">
-                Landing Page moderna, profissional e atrativa para restaurante/pizzaria, focada na melhor experiência para o cliente.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >HTML</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >CSS</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >JavaScript</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5: Stranger Things -->
-          <div
-            class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-            data-aos="fade-up"
-          >
-            <div class="relative">
-              <img
-                src="./img/StrangerThings.png"
-                alt="Landing Page Stranger Things"
-                class="w-full h-48 object-cover"
-                loading="lazy"
-              />
-              <div
-                class="project-overlay absolute inset-0 bg-primary/90 dark:bg-secondary/90 flex flex-col justify-center items-center opacity-0 transition-all duration-300"
-              >
-                <div class="flex space-x-4">
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="external-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p4.title">Stranger Things</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p4.desc">
-                Landing Page temática inspirada na famosa série da Netflix, com foco em design imersivo e UI estilizada.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >HTML</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >CSS</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6: ClimaTempo -->
-          <div
-            class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-            data-aos="fade-up"
-          >
-            <div class="relative">
-              <img
-                src="./img/ClimaTempo.png"
-                alt="ClimaTempo"
-                class="w-full h-48 object-cover"
-                loading="lazy"
-              />
-              <div
-                class="project-overlay absolute inset-0 bg-primary/90 dark:bg-secondary/90 flex flex-col justify-center items-center opacity-0 transition-all duration-300"
-              >
-                <div class="flex space-x-4">
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="external-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p5.title">ClimaTempo</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p5.desc">
-                Aplicação de previsão do tempo em tempo real, realizando consumo da API OpenWeatherMap de forma dinâmica.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >HTML</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >CSS</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >JavaScript</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >API</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 7: BiraSoccer -->
-          <div
-            class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
-            data-aos="fade-up"
-          >
-            <div class="relative">
-              <img
-                src="./img/BiraSoccer.png"
-                alt="BiraSoccer"
-                class="w-full h-48 object-cover"
-                loading="lazy"
-              />
-              <div
-                class="project-overlay absolute inset-0 bg-primary/90 dark:bg-secondary/90 flex flex-col justify-center items-center opacity-0 transition-all duration-300"
-              >
-                <div class="flex space-x-4">
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="github"></i>
-                  </a>
-                  <a
-                    href="#"
-                    class="bg-white dark:bg-gray-900 text-primary dark:text-secondary p-3 rounded-full hover:scale-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <i data-feather="external-link"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2" data-i18n="projects.p6.title">BiraSoccer</h3>
-              <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="projects.p6.desc">
-                Plataforma interativa dedicada ao futebol, com placares, notícias e informações focadas no mundo dos esportes.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >React</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >Tailwind CSS</span
-                >
-                <span
-                  class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded"
-                  >Node</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-12" data-aos="fade-up">
-          <a
-            href="https://github.com/TavossX"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center text-primary dark:text-secondary font-medium hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all hover:scale-105 group"
-          >
-            <span data-i18n="projects.more">Ver mais no GitHub</span>
-            <i
-              data-feather="arrow-right"
-              class="ml-2 group-hover:translate-x-1 transition-transform"
-            ></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-white dark:bg-gray-800">
-      <div class="container mx-auto px-6">
-        <h2
-          class="text-3xl md:text-4xl font-bold text-center mb-4"
-          data-aos="fade-up"
-        >
-          <span data-i18n="contact.title1">Vamos</span> <span class="text-primary dark:text-secondary" data-i18n="contact.title2">conversar</span>
-        </h2>
-        <p
-          class="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-16"
-          data-aos="fade-up"
-          data-aos-delay="100"
-          data-i18n="contact.subtitle"
-        >
-          Estou disponível para oportunidades de trabalho freelance ou
-          colaborações. Entre em contato!
-        </p>
-
-        <!-- <div class="flex flex-col md:flex-row gap-12">
-          <div class="md:w-1/2" data-aos="fade-right">
-            <form class="space-y-6">
-              <div>
-                <label for="name" class="block mb-2 text-sm font-medium"
-                  >Seu nome</label
-                >
-                <input
-                  type="text"
-                  id="name"
-                  class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                />
-              </div>
-              <div>
-                <label for="email" class="block mb-2 text-sm font-medium"
-                  >Seu e-mail</label
-                >
-                <input
-                  type="email"
-                  id="email"
-                  class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                />
-              </div>
-              <div>
-                <label for="message" class="block mb-2 text-sm font-medium"
-                  >Sua mensagem</label
-                >
-                <textarea
-                  id="message"
-                  rows="5"
-                  class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="bg-primary dark:bg-secondary text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
-              >
-                Enviar mensagem
-              </button>
-            </form>
-          </div> -->
-
-        <div class="flex justify-center">
-          <div
-            class="w-full md:w-3/4 lg:w-2/3"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <div class="bg-gray-100 dark:bg-gray-700 p-8 rounded-xl shadow-lg">
-              <h3 class="text-xl font-semibold mb-6" data-i18n="contact.other">
-                Outras formas de contato
-              </h3>
-
-              <div class="space-y-6">
-                <div class="flex items-start">
-                  <div
-                    class="bg-primary/10 dark:bg-secondary/10 p-3 rounded-full mr-4 flex-shrink-0"
-                  >
-                    <i
-                      data-feather="mail"
-                      class="text-primary dark:text-secondary"
-                    ></i>
-                  </div>
-                  <div>
-                    <h4 class="font-medium mb-1" data-i18n="contact.email">E-mail</h4>
-                    <a
-                      href="mailto:otaviomficho@gmail.com"
-                      class="text-gray-600 dark:text-gray-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
-                      >otaviomficho@gmail.com</a
-                    >
-                  </div>
-                </div>
-
-                <div class="flex items-start">
-                  <div
-                    class="bg-primary/10 dark:bg-secondary/10 p-3 rounded-full mr-4 flex-shrink-0"
-                  >
-                    <i
-                      data-feather="linkedin"
-                      class="text-primary dark:text-secondary"
-                    ></i>
-                  </div>
-                  <div>
-                    <h4 class="font-medium mb-1">LinkedIn</h4>
-                    <a
-                      href="https://linkedin.com/in/otavio-martins"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-gray-600 dark:text-gray-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
-                      >linkedin.com/in/otavio-martins</a
-                    >
-                  </div>
-                </div>
-
-                <div class="flex items-start">
-                  <div
-                    class="bg-primary/10 dark:bg-secondary/10 p-3 rounded-full mr-4 flex-shrink-0"
-                  >
-                    <i
-                      data-feather="github"
-                      class="text-primary dark:text-secondary"
-                    ></i>
-                  </div>
-                  <div>
-                    <h4 class="font-medium mb-1">GitHub</h4>
-                    <a
-                      href="https://github.com/TavossX"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-gray-600 dark:text-gray-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
-                      >github.com/TavossX</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 py-12">
-      <div class="container mx-auto px-6">
-        <div class="flex flex-col md:flex-row justify-between items-center">
-          <div class="mb-6 md:mb-0">
-            <a
-              href="#home"
-              class="text-2xl font-bold text-white flex items-center"
-            >
-              <span class="mr-2">OM</span>
-              <span>Otavio Martins</span>
-            </a>
-            <p class="mt-2 text-sm" data-i18n="footer.role">Desenvolvedor Front-end</p>
-          </div>
-
-          <div class="flex space-x-6">
-            <a
-              href="https://linkedin.com/in/otavio-martins"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full p-2 hover:bg-gray-800 hover:scale-110"
-              aria-label="LinkedIn"
-            >
-              <i data-feather="linkedin"></i>
-            </a>
-            <a
-              href="https://github.com/TavossX"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full p-2 hover:bg-gray-800 hover:scale-110"
-              aria-label="GitHub"
-            >
-              <i data-feather="github"></i>
-            </a>
-            <a
-              href="mailto:otaviomficho@gmail.com"
-              class="hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full p-2 hover:bg-gray-800 hover:scale-110"
-              aria-label="E-mail"
-            >
-              <i data-feather="mail"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
-          <p data-i18n="footer.rights">&copy; 2025 Otavio Martins. Todos os direitos reservados.</p>
-        </div>
-      </div>
-    </footer>
+    <link rel="preload" as="image" href="img/opt/otavio.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="Css/style.css" />
 
     <script>
-      // Initialize AOS
-      AOS.init({
-        duration: 800,
-        once: true,
-      });
-
-      // Initialize Feather Icons
-      feather.replace();
-
-      // Theme Toggle
-      const themeToggle = document.getElementById("theme-toggle");
-      const html = document.documentElement;
-
-      // Check for saved theme preference or use system preference
-      const savedTheme =
-        localStorage.getItem("theme") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light");
-      html.classList.add(savedTheme);
-
-      themeToggle.addEventListener("click", () => {
-        html.classList.toggle("dark");
-        const theme = html.classList.contains("dark") ? "dark" : "light";
-        localStorage.setItem("theme", theme);
-        feather.replace();
-      });
-
-      // Mobile Menu Toggle
-      const mobileMenuButton = document.getElementById("mobile-menu-button");
-      const mobileMenu = document.getElementById("mobile-menu");
-
-      mobileMenuButton.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-        feather.replace();
-      });
-
-      // Close mobile menu when clicking a link
-      document.querySelectorAll("#mobile-menu a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-        });
-      });
-
-      // Add focus-visible class for keyboard navigation
-      document.addEventListener("keyup", (e) => {
-        if (e.key === "Tab") {
-          document
-            .querySelectorAll("a, button, input, textarea")
-            .forEach((el) => {
-              el.classList.add("focus-visible");
-            });
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var saved = localStorage.getItem("theme");
+          var system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.dataset.theme = saved || system;
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
         }
-      });
-
-      document.addEventListener("click", (e) => {
-        if (e.target.closest("a, button, input, textarea") === null) {
-          document.querySelectorAll(".focus-visible").forEach((el) => {
-            el.classList.remove("focus-visible");
-          });
-        }
-      });
+      })();
     </script>
+    <script defer src="js/translations.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.7A5.2 5.2 0 0 0 19.6 5 4.9 4.9 0 0 0 19.5 1S18.4.7 16 2.5a13.4 13.4 0 0 0-7 0C6.6.7 5.5 1 5.5 1a4.9 4.9 0 0 0-.1 4A5.2 5.2 0 0 0 4 8.8c0 5.2 3 6.4 6 6.7a3.4 3.4 0 0 0-1 2.6V22" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" /></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-2.8 2.3-2.7Z" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></symbol>
+    </svg>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Otavio Martins">
+          <span class="brand-mark" aria-hidden="true">OM</span>
+          <span class="brand-text">Otavio Martins</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Principal" data-i18n-aria="nav.aria">
+          <a href="#inicio" data-nav="inicio" data-i18n="nav.home">Início</a>
+          <a href="#sobre" data-nav="sobre" data-i18n="nav.about">Sobre</a>
+          <a href="#areas" data-nav="areas" data-i18n="nav.areas">Áreas</a>
+          <a href="#stack" data-nav="stack" data-i18n="nav.stack">Stack</a>
+          <a href="#projetos" data-nav="projetos" data-i18n="nav.projects">Projetos</a>
+          <a href="#experiencia" data-nav="experiencia" data-i18n="nav.experience">Trajetória</a>
+          <a href="#contato" data-nav="contato" data-i18n="nav.contact">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="nav.lang">
+            <button type="button" data-lang="pt-BR" aria-pressed="true">PT</button>
+            <button type="button" data-lang="en-US" aria-pressed="false">EN</button>
+          </div>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema" data-i18n-aria="theme.toggle">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menu-toggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            data-i18n-aria="nav.menu"
+          >
+            <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon icon-close" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="mobile-nav" aria-label="Mobile" data-i18n-aria="nav.ariaMobile">
+          <a href="#inicio" data-i18n="nav.home">Início</a>
+          <a href="#sobre" data-i18n="nav.about">Sobre</a>
+          <a href="#areas" data-i18n="nav.areas">Áreas</a>
+          <a href="#stack" data-i18n="nav.stack">Stack</a>
+          <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+          <a href="#experiencia" data-i18n="nav.experience">Trajetória</a>
+          <a href="#contato" data-i18n="nav.contact">Contato</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a href="https://github.com/TavossX" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/otavio-martins2004" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:otaviomficho@gmail.com">otaviomficho@gmail.com</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="status reveal">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">Disponível para oportunidades e projetos freelance</span>
+            </p>
+
+            <h1 id="hero-title" class="reveal delay-1">
+              <span class="hero-hello" data-i18n="hero.hello">Olá, meu nome é</span>
+              <span class="hero-name">
+                <span data-i18n="hero.first">Otavio</span>
+                <em data-i18n="hero.last">Martins</em>
+              </span>
+            </h1>
+
+            <p class="hero-role reveal delay-2">
+              <span data-i18n="hero.role">Desenvolvedor Full Stack</span>
+              <span class="hero-location" data-i18n="hero.location">Jaú, São Paulo · Brasil</span>
+            </p>
+
+            <p class="hero-desc reveal delay-3" data-i18n="hero.desc">
+              Transformo ideias em produtos digitais modernos, unindo interfaces claras, código
+              sustentável e atenção real à experiência de quem usa.
+            </p>
+
+            <div class="hero-actions reveal delay-3">
+              <a class="btn btn-primary" href="#projetos">
+                <span data-i18n="hero.cta.projects">Ver projetos</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn-outline" href="#contato">
+                <span data-i18n="hero.cta.contact">Vamos conversar</span>
+              </a>
+            </div>
+
+            <ul class="hero-social reveal delay-4">
+              <li>
+                <a href="https://github.com/TavossX" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                  <span>GitHub</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/otavio-martins2004" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:otaviomficho@gmail.com">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span data-i18n="hero.social.email">E-mail</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="hero-portrait reveal delay-2">
+            <div class="portrait-frame">
+              <img
+                src="img/opt/otavio.webp"
+                alt="Retrato de Otavio Martins"
+                width="900"
+                height="900"
+                fetchpriority="high"
+                data-i18n-alt="hero.photoAlt"
+              />
+              <span class="portrait-badge" data-i18n="hero.badge">Full Stack</span>
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="hero.stack">React · TypeScript · .NET</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section about" id="sobre" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div class="about-copy reveal">
+            <h2 id="about-title" data-i18n="about.title">
+              Construo interfaces e sistemas com clareza.
+            </h2>
+            <p data-i18n="about.p1">
+              Sou Otavio Martins, desenvolvedor full stack formado em Desenvolvimento de Software
+              Multiplataforma pela Fatec Jahu. Trabalho do front-end ao back-end: interfaces em
+              React e TypeScript, APIs em Node.js e .NET, modelagem de dados e deploy.
+            </p>
+            <p data-i18n="about.p2">
+              Gosto de produtos que parecem simples porque a complexidade foi resolvida por baixo.
+              Por isso, valorizo componentes bem pensados, código legível e decisões de interface
+              que fazem sentido para o negócio — não só para a tela.
+            </p>
+            <blockquote>
+              <p data-i18n="about.quote">A melhor interface é aquela que some no caminho.</p>
+            </blockquote>
+          </div>
+
+          <aside class="fact-panel reveal delay-1" aria-label="Resumo profissional" data-i18n-aria="about.fact.aria">
+            <dl>
+              <div>
+                <dt data-i18n="about.fact.focus">Foco</dt>
+                <dd data-i18n="about.fact.focusValue">Produtos digitais de ponta a ponta</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.fact.stack">Stack principal</dt>
+                <dd data-i18n="about.fact.stackValue">React · TypeScript · .NET</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.fact.location">Local</dt>
+                <dd data-i18n="about.fact.locationValue">Jaú, São Paulo — Brasil</dd>
+              </div>
+              <div>
+                <dt data-i18n="about.fact.languages">Idiomas</dt>
+                <dd data-i18n="about.fact.languagesValue">Português nativo · Inglês profissional</dd>
+              </div>
+            </dl>
+            <div class="resume-links">
+              <a class="link-arrow" href="img/Curriculo_Otavio_Martins_Ficho_PT-BR.pdf" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                <span data-i18n="about.resumePt">Currículo em português (PDF)</span>
+              </a>
+              <a class="link-arrow" href="img/Resume_Otavio_Martins_Ficho_EN.pdf" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                <span data-i18n="about.resumeEn">Currículo em inglês (PDF)</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="container approach">
+          <h3 class="approach-title" data-i18n="approach.title">Como eu trabalho</h3>
+          <ol class="approach-list">
+            <li class="reveal">
+              <span class="approach-num" aria-hidden="true">01</span>
+              <h4 data-i18n="approach.1.title">Entender antes de construir</h4>
+              <p data-i18n="approach.1.desc">
+                Começo pelo problema, pelo contexto e pelas restrições. A solução mais bonita é
+                inútil se não resolve a coisa certa.
+              </p>
+            </li>
+            <li class="reveal delay-1">
+              <span class="approach-num" aria-hidden="true">02</span>
+              <h4 data-i18n="approach.2.title">Projetar para durar</h4>
+              <p data-i18n="approach.2.desc">
+                Componentes com papéis claros, tokens em vez de valores soltos e código que outra
+                pessoa consegue manter sem adivinhação.
+              </p>
+            </li>
+            <li class="reveal delay-2">
+              <span class="approach-num" aria-hidden="true">03</span>
+              <h4 data-i18n="approach.3.title">Entregar com clareza</h4>
+              <p data-i18n="approach.3.desc">
+                Testo os fluxos, reviso os detalhes e explico as decisões. Entrega boa é a que
+                funciona e continua compreensível depois.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--soft expertise" id="areas" aria-labelledby="areas-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 id="areas-title" data-i18n="expertise.title">Áreas em que atuo</h2>
+            <p data-i18n="expertise.subtitle">
+              Do desenho da interface à API que sustenta o produto.
+            </p>
+          </div>
+
+          <div class="expertise-grid">
+            <article class="expertise-card reveal">
+              <span class="icon-tile" aria-hidden="true">
+                <svg class="icon"><use href="#i-code" /></svg>
+              </span>
+              <h3 data-i18n="expertise.front.title">Front-end</h3>
+              <p data-i18n="expertise.front.desc">
+                Interfaces responsivas, acessíveis e com identidade — construídas para durar e para
+                serem fáceis de evoluir.
+              </p>
+              <ul>
+                <li data-i18n="expertise.front.item1">Design systems e componentes</li>
+                <li data-i18n="expertise.front.item2">Responsividade e acessibilidade</li>
+                <li data-i18n="expertise.front.item3">Microinterações e estados</li>
+                <li data-i18n="expertise.front.item4">Consumo de APIs e dados</li>
+              </ul>
+            </article>
+
+            <article class="expertise-card reveal delay-1">
+              <span class="icon-tile" aria-hidden="true">
+                <svg class="icon"><use href="#i-server" /></svg>
+              </span>
+              <h3 data-i18n="expertise.back.title">Back-end</h3>
+              <p data-i18n="expertise.back.desc">
+                APIs organizadas, autenticação e modelagem de dados para que o produto funcione de
+                ponta a ponta.
+              </p>
+              <ul>
+                <li data-i18n="expertise.back.item1">APIs REST</li>
+                <li data-i18n="expertise.back.item2">Autenticação com JWT</li>
+                <li data-i18n="expertise.back.item3">Modelagem com SQL e NoSQL</li>
+                <li data-i18n="expertise.back.item4">Integrações e serviços</li>
+              </ul>
+            </article>
+
+            <article class="expertise-card reveal delay-2">
+              <span class="icon-tile" aria-hidden="true">
+                <svg class="icon"><use href="#i-wrench" /></svg>
+              </span>
+              <h3 data-i18n="expertise.infra.title">Infra &amp; ferramentas</h3>
+              <p data-i18n="expertise.infra.desc">
+                Ambiente reproduzível, versionamento e deploy — para que a entrega não pare no
+                <code>npm start</code>.
+              </p>
+              <ul>
+                <li data-i18n="expertise.infra.item1">Git e GitHub</li>
+                <li data-i18n="expertise.infra.item2">Docker e Docker Compose</li>
+                <li data-i18n="expertise.infra.item3">Cloudflare e deploy</li>
+                <li data-i18n="expertise.infra.item4">Ferramentas de IA no fluxo</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stack" id="stack" aria-labelledby="stack-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 id="stack-title" data-i18n="stack.title">Tecnologias que uso</h2>
+            <p data-i18n="stack.subtitle">
+              Organizadas por camada, sem vitrine de ícones. O que está aqui é o que aparece no
+              código.
+            </p>
+          </div>
+
+          <div class="stack-ledger">
+            <div class="stack-row reveal">
+              <div class="stack-info">
+                <h3 data-i18n="stack.front">Front-end</h3>
+                <p data-i18n="stack.front.desc">Interfaces, componentes e estilos</p>
+              </div>
+              <ul class="chips">
+                <li class="chip chip--accent">React</li>
+                <li class="chip chip--accent">TypeScript</li>
+                <li class="chip">JavaScript</li>
+                <li class="chip">HTML5</li>
+                <li class="chip">CSS3</li>
+                <li class="chip">Vite</li>
+                <li class="chip">Tailwind CSS</li>
+                <li class="chip">Chakra UI</li>
+                <li class="chip">ApexCharts</li>
+              </ul>
+            </div>
+
+            <div class="stack-row reveal">
+              <div class="stack-info">
+                <h3 data-i18n="stack.back">Back-end</h3>
+                <p data-i18n="stack.back.desc">APIs, autenticação e regras de negócio</p>
+              </div>
+              <ul class="chips">
+                <li class="chip chip--accent">.NET 8</li>
+                <li class="chip chip--accent">Node.js</li>
+                <li class="chip">C#</li>
+                <li class="chip">Express.js</li>
+                <li class="chip">REST API</li>
+                <li class="chip">JWT</li>
+                <li class="chip">.NET MAUI</li>
+              </ul>
+            </div>
+
+            <div class="stack-row reveal">
+              <div class="stack-info">
+                <h3 data-i18n="stack.data">Dados</h3>
+                <p data-i18n="stack.data.desc">Modelagem, consultas e persistência</p>
+              </div>
+              <ul class="chips">
+                <li class="chip chip--accent">MongoDB</li>
+                <li class="chip chip--accent">MySQL</li>
+                <li class="chip">Mongoose</li>
+                <li class="chip">Modelagem relacional</li>
+                <li class="chip">Modelagem de documentos</li>
+              </ul>
+            </div>
+
+            <div class="stack-row reveal">
+              <div class="stack-info">
+                <h3 data-i18n="stack.infra">Infra &amp; ferramentas</h3>
+                <p data-i18n="stack.infra.desc">Versionamento, containers e entrega</p>
+              </div>
+              <ul class="chips">
+                <li class="chip chip--accent">Docker</li>
+                <li class="chip">Docker Compose</li>
+                <li class="chip">Git</li>
+                <li class="chip">GitHub</li>
+                <li class="chip">VS Code</li>
+                <li class="chip">Cloudflare</li>
+                <li class="chip" data-i18n="stack.ai">IA no desenvolvimento</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack-note" data-i18n="stack.note">
+            Também uso ferramentas de IA para revisão de código, documentação e prototipação — sempre
+            com verificação humana no que entra em produção.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--soft projects" id="projetos" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 id="projects-title" data-i18n="projects.title">Projetos em destaque</h2>
+            <p data-i18n="projects.subtitle">
+              Sistemas reais, com decisões de produto, interface e back-end documentadas no código.
+            </p>
+          </div>
+
+          <div class="featured-grid">
+            <article class="project-card reveal">
+              <div class="project-media">
+                <img
+                  src="img/opt/stock360.webp"
+                  alt="Tela do Stock360 com painel de estoque, produtos e categorias"
+                  width="1100"
+                  height="780"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.stock.alt"
+                />
+              </div>
+              <div class="project-content">
+                <div class="project-kicker">
+                  <span class="tag" data-i18n="projects.role.fullstack">Full Stack</span>
+                  <span data-i18n="projects.stock.context">Projeto Integrador · Fatec Jahu</span>
+                </div>
+                <h3>Stock360</h3>
+                <p class="project-subtitle" data-i18n="projects.stock.subtitle">
+                  Gestão de estoque para pequenos negócios
+                </p>
+                <p data-i18n="projects.stock.desc">
+                  Sistema de controle de produtos e categorias com autenticação, painel visual e
+                  exportação de dados. Nasceu como projeto integrador da Fatec Jahu e evoluiu para
+                  uma aplicação completa em Node.js e React.
+                </p>
+                <ul class="feature-list">
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.stock.f1">CRUD de produtos e categorias com autenticação JWT</span>
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.stock.f2">Dashboard com gráficos ApexCharts e alerta de estoque baixo</span>
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.stock.f3">Importação e exportação de CSV e XLSX</span>
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.stock.f4">Notificações por e-mail e ambiente com Docker Compose</span>
+                  </li>
+                </ul>
+                <ul class="chips">
+                  <li class="chip">React</li>
+                  <li class="chip">Node.js</li>
+                  <li class="chip">MongoDB</li>
+                  <li class="chip">ApexCharts</li>
+                  <li class="chip">Docker</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/TavossX/Estoque-Pi" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.viewCode">Ver código</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal delay-1">
+              <div class="project-media">
+                <img
+                  src="img/pontoia-preview.svg"
+                  alt="Prévia conceitual do PontoIA com registro de ponto, reconhecimento facial e validação geográfica"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.ponto.alt"
+                />
+                <span class="media-label" data-i18n="projects.ponto.label">Prévia conceitual</span>
+              </div>
+              <div class="project-content">
+                <div class="project-kicker">
+                  <span class="tag" data-i18n="projects.role.inprogress">Em desenvolvimento</span>
+                  <span data-i18n="projects.ponto.context">Produto · DeltaFour</span>
+                </div>
+                <h3>PontoIA</h3>
+                <p class="project-subtitle" data-i18n="projects.ponto.subtitle">
+                  Ponto eletrônico com reconhecimento facial e GPS
+                </p>
+                <p data-i18n="projects.ponto.desc">
+                  Aplicação de ponto eletrônico pensada para reduzir hardware dedicado: o
+                  colaborador registra a jornada pelo celular, com validação facial e geográfica
+                  configurável.
+                </p>
+                <ul class="feature-list">
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.ponto.f1">Registro de ponto pelo celular</span>
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.ponto.f2">Reconhecimento facial e biometria</span>
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.ponto.f3">Validação geográfica configurável</span>
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-i18n="projects.ponto.f4">API em .NET e app em .NET MAUI</span>
+                  </li>
+                </ul>
+                <ul class="chips">
+                  <li class="chip">React</li>
+                  <li class="chip">.NET 8</li>
+                  <li class="chip">MySQL</li>
+                  <li class="chip">.NET MAUI</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/TavossX/PontoFunction" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.ponto.link">Ver função pública</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="project-card project-card--wide reveal">
+            <div class="project-media">
+              <img
+                src="img/opt/codelab.webp"
+                alt="Tela de login do CodeLab"
+                width="1200"
+                height="853"
+                loading="lazy"
+                decoding="async"
+                data-i18n-alt="projects.codelab.alt"
+              />
+            </div>
+            <div class="project-content">
+              <div class="project-kicker">
+                <span class="tag tag--muted" data-i18n="projects.role.study">Projeto autoral</span>
+                <span data-i18n="projects.codelab.context">Estudo de produto e software</span>
+              </div>
+              <h3>CodeLab</h3>
+              <p class="project-subtitle" data-i18n="projects.codelab.subtitle">
+                Aprendizado de programação gamificado
+              </p>
+              <p data-i18n="projects.codelab.desc">
+                Projeto autoral para estudar produto e desenvolvimento de software de ponta a ponta:
+                uma experiência de quizzes inspirada em jogos, com autenticação e foco em tornar o
+                aprendizado técnico mais leve.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span data-i18n="projects.codelab.f1">Autenticação e área do usuário</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span data-i18n="projects.codelab.f2">Quizzes com progressão gamificada</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span data-i18n="projects.codelab.f3">Interface responsiva em Tailwind CSS</span>
+                </li>
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span data-i18n="projects.codelab.f4">C#/.NET, HTML e MySQL</span>
+                </li>
+              </ul>
+              <ul class="chips">
+                <li class="chip">C#/.NET</li>
+                <li class="chip">HTML</li>
+                <li class="chip">Tailwind CSS</li>
+                <li class="chip">MySQL</li>
+              </ul>
+              <div class="project-links">
+                <span class="project-private" data-i18n="projects.codelab.note">
+                  Código privado
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <div class="section-head section-head--more reveal">
+            <h2 data-i18n="projects.more.title">Outros projetos</h2>
+            <p data-i18n="projects.more.subtitle">
+              Trabalhos reais, de landing pages a plataformas completas.
+            </p>
+          </div>
+
+          <div class="other-grid">
+            <article class="project-card project-card--small reveal">
+              <div class="project-media">
+                <img
+                  src="img/opt/birasoccer.webp"
+                  alt="Interface do BiraSoccer"
+                  width="1100"
+                  height="526"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.bira.alt"
+                />
+              </div>
+              <div class="project-content">
+                <h3>BiraSoccer</h3>
+                <p data-i18n="projects.bira.desc">
+                  Plataforma multiplayer para organizar torneios de EA Sports FC, com draft em tempo
+                  real, chaves e histórico de campeonatos.
+                </p>
+                <ul class="chips">
+                  <li class="chip">React</li>
+                  <li class="chip">TypeScript</li>
+                  <li class="chip">Chakra UI</li>
+                  <li class="chip">Supabase</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://eafc-26-cup.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.viewSite">Ver site</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                  <a href="https://github.com/TavossX/BiraSoccer" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.code">Código</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card project-card--small reveal delay-1">
+              <div class="project-media">
+                <img
+                  src="img/lga-preview.svg"
+                  alt="Capa conceitual da plataforma LGA Viagens"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.lga.alt"
+                />
+                <span class="media-label" data-i18n="projects.lga.label">Capa conceitual</span>
+              </div>
+              <div class="project-content">
+                <h3>LGA Viagens</h3>
+                <p data-i18n="projects.lga.desc">
+                  Plataforma de viagens com API .NET, painel administrativo em React, app do
+                  passageiro em .NET MAUI e landing page.
+                </p>
+                <ul class="chips">
+                  <li class="chip">.NET</li>
+                  <li class="chip">React</li>
+                  <li class="chip">TypeScript</li>
+                  <li class="chip">MySQL</li>
+                  <li class="chip">MAUI</li>
+                </ul>
+                <div class="project-links">
+                  <span class="project-private" data-i18n="projects.role.inprogress">Em desenvolvimento</span>
+                  <a href="https://github.com/TavossX/LGA-Viagens" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.code">Código</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card project-card--small reveal delay-2">
+              <div class="project-media">
+                <img
+                  src="img/opt/climatempo.webp"
+                  alt="Interface do ClimaTempo com previsão do tempo"
+                  width="1000"
+                  height="859"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.clima.alt"
+                />
+              </div>
+              <div class="project-content">
+                <h3>ClimaTempo</h3>
+                <p data-i18n="projects.clima.desc">
+                  Aplicação de previsão do tempo que consome a API OpenWeatherMap e adapta a
+                  interface ao clima da cidade.
+                </p>
+                <ul class="chips">
+                  <li class="chip">HTML</li>
+                  <li class="chip">CSS</li>
+                  <li class="chip">JavaScript</li>
+                  <li class="chip">API</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://clima-tempo-otavioficho.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.viewSite">Ver site</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                  <a href="https://github.com/TavossX/ClimaTempo" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.code">Código</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card project-card--small reveal">
+              <div class="project-media">
+                <img
+                  src="img/opt/pizzaria.webp"
+                  alt="Landing page da Pizzaria"
+                  width="1100"
+                  height="527"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.pizza.alt"
+                />
+              </div>
+              <div class="project-content">
+                <h3>Pizzaria</h3>
+                <p data-i18n="projects.pizza.desc">
+                  Landing page responsiva para restaurante, com cardápio, seções de destaque e
+                  experiência pensada para conversão.
+                </p>
+                <ul class="chips">
+                  <li class="chip">HTML</li>
+                  <li class="chip">CSS</li>
+                  <li class="chip">JavaScript</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://landing-page-restaurante-otaviofich.vercel.app" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.viewSite">Ver site</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                  <a href="https://github.com/TavossX/Landing-Page-Restaurante" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.code">Código</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card project-card--small reveal delay-1">
+              <div class="project-media">
+                <img
+                  src="img/opt/stranger-things.webp"
+                  alt="Landing page do Stranger Things"
+                  width="1100"
+                  height="525"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.st.alt"
+                />
+              </div>
+              <div class="project-content">
+                <h3>Stranger Things</h3>
+                <p data-i18n="projects.st.desc">
+                  Landing page temática inspirada na série, com foco em direção de arte, tipografia e
+                  efeitos de interface.
+                </p>
+                <ul class="chips">
+                  <li class="chip">HTML</li>
+                  <li class="chip">CSS</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/TavossX/ST-LandingPage" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.code">Código</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card project-card--small reveal delay-2">
+              <div class="project-media">
+                <img
+                  src="img/opt/artes-da-fabi.webp"
+                  alt="Loja Artes da Fabi"
+                  width="1000"
+                  height="991"
+                  loading="lazy"
+                  decoding="async"
+                  data-i18n-alt="projects.fabi.alt"
+                />
+              </div>
+              <div class="project-content">
+                <h3>Artes da Fabi</h3>
+                <p data-i18n="projects.fabi.desc">
+                  E-commerce em PHP para uma loja local de artesanato em madeira, com catálogo e
+                  apresentação institucional.
+                </p>
+                <ul class="chips">
+                  <li class="chip">PHP</li>
+                  <li class="chip">MySQL</li>
+                  <li class="chip">HTML</li>
+                  <li class="chip">CSS</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/TavossX/projeto-artes-fabi" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.code">Código</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section journey" id="experiencia" aria-labelledby="journey-title">
+        <div class="container journey-grid">
+          <div class="journey-intro reveal">
+            <h2 id="journey-title" data-i18n="experience.title">Trajetória</h2>
+            <p class="journey-lead" data-i18n="experience.subtitle">
+              Da graduação à experiência profissional, uma trajetória construída entre produto,
+              interface e código.
+            </p>
+            <p class="journey-note" data-i18n="experience.note">
+              Comecei na STi3 Sistemas como estagiário de Front-End e fui efetivado como Front-End
+              Júnior, onde atuei até novembro de 2026. Antes disso, cursei Desenvolvimento de
+              Software Multiplataforma na Fatec Jahu e desenvolvi o site institucional de uma
+              escola.
+            </p>
+          </div>
+
+          <div class="journey-content">
+            <ol
+              class="timeline"
+              aria-label="Linha do tempo de experiências e formação"
+              data-i18n-aria="experience.timelineAria"
+            >
+              <li class="timeline-entry timeline-entry--latest reveal">
+                <div class="entry-date">
+                  <span class="entry-year">2026</span>
+                  <span class="entry-span" data-i18n="experience.sti3.period">jun — nov</span>
+                  <span class="entry-type" data-i18n="experience.sti3.type">Experiência anterior</span>
+                </div>
+                <span class="entry-marker" aria-hidden="true"></span>
+                <div class="entry-body">
+                  <h3 data-i18n="experience.sti3.role">Front-End Júnior</h3>
+                  <p class="entry-org">
+                    <strong data-i18n="experience.sti3.org">STi3 Sistemas</strong>
+                    <span class="entry-promo" data-i18n="experience.sti3.promotion">
+                      Efetivação em 01/06/2026
+                    </span>
+                  </p>
+                  <p class="entry-desc" data-i18n="experience.sti3.desc">
+                    Atuação em front-end voltada ao desenvolvimento de interfaces, encerrada em
+                    novembro de 2026.
+                  </p>
+                </div>
+              </li>
+
+              <li class="timeline-entry reveal delay-1">
+                <div class="entry-date">
+                  <span class="entry-year">2026</span>
+                  <span class="entry-span" data-i18n="experience.sti3.intern.period">
+                    fev — mai
+                  </span>
+                  <span class="entry-type" data-i18n="experience.sti3.intern.type">Estágio</span>
+                </div>
+                <span class="entry-marker" aria-hidden="true"></span>
+                <div class="entry-body">
+                  <h3 data-i18n="experience.sti3.intern.role">Estagiário de Front-End</h3>
+                  <p class="entry-org">
+                    <strong data-i18n="experience.sti3.org">STi3 Sistemas</strong>
+                  </p>
+                  <p class="entry-desc" data-i18n="experience.sti3.intern.desc">
+                    Desenvolvimento de interfaces, implementação de funcionalidades e manutenção do
+                    sistema, com React e tecnologias do ecossistema front-end.
+                  </p>
+                  <div class="entry-skills">
+                    <span class="skills-label" data-i18n="experience.skillsLabel">Competências</span>
+                    <p data-i18n="experience.sti3.intern.skills">React · Front-end</p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="timeline-entry reveal delay-2">
+                <div class="entry-date">
+                  <span class="entry-year">2025 — 2026</span>
+                  <span class="entry-type" data-i18n="experience.work.period">Estágio</span>
+                </div>
+                <span class="entry-marker" aria-hidden="true"></span>
+                <div class="entry-body">
+                  <h3 data-i18n="experience.work.role">Estagiário de Marketing e TI</h3>
+                  <p class="entry-org">
+                    <strong data-i18n="experience.work.org">Colégio Academia</strong>
+                    <span aria-hidden="true">·</span>
+                    <span data-i18n="experience.work.location">Jaú, SP</span>
+                  </p>
+                  <p class="entry-desc" data-i18n="experience.work.desc">
+                    Desenvolvimento e manutenção do site institucional em WordPress com HTML, CSS e
+                    JavaScript, gestão de conteúdo para redes sociais e suporte técnico em hardware
+                    e software.
+                  </p>
+                  <div class="entry-skills">
+                    <span class="skills-label" data-i18n="experience.skillsLabel">Competências</span>
+                    <p data-i18n="experience.work.skills">
+                      WordPress · HTML · CSS · JavaScript · Suporte técnico · Redes sociais
+                    </p>
+                  </div>
+                  <a
+                    class="entry-link"
+                    href="https://colegioacademia.com.br"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>colegioacademia.com.br</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+                  </a>
+                </div>
+              </li>
+
+              <li class="timeline-entry timeline-entry--education reveal delay-3">
+                <div class="entry-date">
+                  <span class="entry-year">2023 — 2026</span>
+                  <span class="entry-type" data-i18n="experience.edu.period">Graduação</span>
+                </div>
+                <span class="entry-marker" aria-hidden="true"></span>
+                <div class="entry-body">
+                  <h3 data-i18n="experience.edu.role">
+                    Desenvolvimento de Software Multiplataforma
+                  </h3>
+                  <p class="entry-org">
+                    <strong data-i18n="experience.edu.org">Fatec Jahu</strong>
+                    <span aria-hidden="true">·</span>
+                    <span data-i18n="experience.edu.location">Jaú, SP</span>
+                  </p>
+                  <p class="entry-desc" data-i18n="experience.edu.desc">
+                    Formação tecnológica com foco em desenvolvimento de software, programação,
+                    bancos de dados, aplicações web e mobile, arquitetura de sistemas e metodologias
+                    ágeis.
+                  </p>
+                  <div class="entry-skills">
+                    <span class="skills-label" data-i18n="experience.studyLabel">Áreas de estudo</span>
+                    <p data-i18n="experience.edu.areas">
+                      Programação · Banco de dados · Aplicações web e mobile · Arquitetura de
+                      sistemas · Metodologias ágeis
+                    </p>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <div class="credentials reveal">
+              <h3 data-i18n="experience.credentials.title">Certificações e qualificações</h3>
+              <div class="credentials-grid">
+                <div class="credential credential--cert">
+                  <span class="credential-label" data-i18n="experience.credentials.certLabel">
+                    Certificação
+                  </span>
+                  <p class="credential-title">TOEIC <span>835/900</span></p>
+                  <p class="credential-meta" data-i18n="experience.credentials.certMeta">
+                    Inglês profissional
+                  </p>
+                </div>
+
+                <div class="credential">
+                  <span class="credential-label" data-i18n="experience.credentials.instLabel">
+                    Instituição
+                  </span>
+                  <p class="credential-title">Centro Paula Souza</p>
+                  <p class="credential-meta" data-i18n="experience.credentials.instMeta">
+                    Áreas de conhecimento: Front-End, Back-End, Dispositivos Móveis, UX e Design
+                    Patterns.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contato" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact-panel reveal">
+            <div class="contact-copy">
+              <h2 id="contact-title" data-i18n="contact.title">Vamos construir algo juntos?</h2>
+              <p data-i18n="contact.desc">
+                Estou disponível para oportunidades full stack, front-end e projetos freelance. Se
+                você tem um produto para tirar do papel ou um time para fortalecer, me conta.
+              </p>
+              <div class="contact-actions">
+                <a class="btn btn-primary" href="mailto:otaviomficho@gmail.com">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span data-i18n="contact.cta">Enviar e-mail</span>
+                </a>
+                <button
+                  class="btn btn-outline"
+                  id="copy-email"
+                  type="button"
+                  data-email="otaviomficho@gmail.com"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                  <span data-i18n="contact.copy">Copiar e-mail</span>
+                </button>
+              </div>
+              <p class="copy-note" id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="contact-details">
+              <a class="contact-row" href="mailto:otaviomficho@gmail.com">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-mail" /></svg>
+                </span>
+                <span>
+                  <span class="contact-label" data-i18n="contact.emailLabel">E-mail</span>
+                  <span class="contact-value">otaviomficho@gmail.com</span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+              </a>
+
+              <a
+                class="contact-row"
+                href="https://linkedin.com/in/otavio-martins2004"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-linkedin" /></svg>
+                </span>
+                <span>
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">otavio-martins2004</span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+              </a>
+
+              <a
+                class="contact-row"
+                href="https://github.com/TavossX"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-github" /></svg>
+                </span>
+                <span>
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">TavossX</span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Otavio Martins">
+            <span class="brand-mark" aria-hidden="true">OM</span>
+            <span class="brand-text">Otavio Martins</span>
+          </a>
+          <p data-i18n="footer.tagline">Desenvolvedor Full Stack · Jaú, SP</p>
+        </div>
+
+        <nav aria-label="Footer" data-i18n-aria="footer.navAria">
+          <h3 data-i18n="footer.nav">Navegação</h3>
+          <div class="footer-links">
+            <a href="#sobre" data-i18n="nav.about">Sobre</a>
+            <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+            <a href="#experiencia" data-i18n="nav.experience">Trajetória</a>
+            <a href="#contato" data-i18n="nav.contact">Contato</a>
+          </div>
+        </nav>
+
+        <div>
+          <h3 data-i18n="footer.social">Redes</h3>
+          <div class="footer-links">
+            <a href="https://github.com/TavossX" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/otavio-martins2004" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:otaviomficho@gmail.com">otaviomficho@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p data-i18n="footer.rights">© 2026 Otavio Martins. Todos os direitos reservados.</p>
+        <p data-i18n="footer.built">Feito com HTML, CSS e JavaScript.</p>
+        <a href="#inicio" data-i18n="footer.top">Voltar ao topo</a>
+      </div>
+    </footer>
   </body>
 </html>

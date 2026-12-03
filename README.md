@@ -1,50 +1,48 @@
-# Portfólio Pessoal - Otávio Martins
+# Portfólio — Otavio Martins
 
-Este é o repositório do meu portfólio profissional, construído para demonstrar minhas habilidades, projetos e experiência como Desenvolvedor Front End.
+Portfólio pessoal de Otavio Martins, desenvolvedor full stack em Jaú, SP. O site apresenta
+projetos reais, stack por camada, trajetória e formas de contato, em português e inglês.
 
-## 💻 Sobre o Projeto
+## Funcionalidades
 
-O portfólio foi desenvolvido com foco em performance, acessibilidade e design moderno, apresentando uma interface responsiva com suporte a temas claro e escuro. Nele, você pode encontrar informações sobre minha trajetória, minhas principais habilidades e uma vitrine com alguns dos projetos que desenvolvi.
+- Layout responsivo de 320px a telas largas.
+- Temas claro e escuro, com preferência salva e respeito ao sistema.
+- Alternância de idioma PT/EN instantânea, sem recarregar a página.
+- Navegação mobile em drawer, links ativos, animações de entrada e cópia de e-mail.
+- Conteúdo em HTML semântico, com foco visível, skip link e suporte a redução de movimento.
 
-## ✨ Funcionalidades
+## Tecnologias
 
-- **Design Responsivo:** Adaptável a qualquer tamanho de tela (mobile, tablet e desktop).
-- **Dark/Light Mode:** Alternância de temas perfeitamente integrada.
-- **Animações (AOS):** Elementos surgem suavemente na tela durante o scroll para uma melhor experiência.
-- **Seções bem definidas:** Início, Sobre, Projetos e Contatos.
+- HTML5, CSS3 e JavaScript vanilla.
+- Tokens de design documentados em `DESIGN.md`.
+- Tipografia Bricolage Grotesque, Inter e Instrument Serif via Google Fonts.
+- Imagens otimizadas em WebP.
 
-## 🛠️ Tecnologias Utilizadas
+Sem framework, sem build e sem dependências de runtime.
 
-O projeto foi construído utilizando as seguintes tecnologias e bibliotecas:
+## Estrutura
 
-- **HTML5** (Semântico)
-- **Tailwind CSS** (Para estilização rápida e responsiva)
-- **JavaScript** (Vanilla)
-- **AOS (Animate On Scroll)** (Para as animações de rolagem)
-- **Feather Icons** (Para a iconografia leve e moderna)
+```
+index.html          página principal
+Css/style.css       estilos e tokens
+js/translations.js  textos PT/EN
+js/i18n.js          troca de idioma
+js/main.js          tema, menu, reveal e cópia de e-mail
+img/                imagens, currículo, favicon e OG image
+```
 
-## 🚀 Como executar o projeto
+## Como executar
 
-Como é um projeto puramente estático de Front End, não há necessidade de instalação de dependências complexas ou ambientes de servidor para rodá-lo localmente.
+Abra `index.html` no navegador ou sirva a pasta localmente:
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/TavossX/Nome-do-Repositorio.git
-   ```
+```bash
+python -m http.server 8000
+```
 
-2. Acesse a pasta do projeto:
-   ```bash
-   cd Nome-do-Repositorio
-   ```
+Depois acesse `http://localhost:8000`.
 
-3. Abra o arquivo `index.html` em seu navegador de preferência.
-   *Dica: Você também pode usar a extensão "Live Server" do VS Code para executá-lo com auto-reload.*
-
-## 📫 Contato
+## Contato
 
 - E-mail: otaviomficho@gmail.com
-- LinkedIn: [linkedin.com/in/otavio-martins](https://linkedin.com/in/otavio-martins)
+- LinkedIn: [linkedin.com/in/otavio-martins2004](https://linkedin.com/in/otavio-martins2004)
 - GitHub: [github.com/TavossX](https://github.com/TavossX)
-
----
-Feito por Otávio Martins.

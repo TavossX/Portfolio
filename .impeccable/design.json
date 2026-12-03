@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:10:46.094Z",
+  "title": "Design System: Otavio Martins",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Wine Signal",
+        "canonical": "#E85A6B",
+        "tonalRamp": ["#2A0B11", "#4A111C", "#6E1728", "#941F35", "#BC2B45", "#D84157", "#E85A6B", "#F4A2AD"]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Deep Wine",
+        "canonical": "#8F2136",
+        "tonalRamp": ["#24060E", "#3F0A17", "#5C0F21", "#7B162C", "#8F2136", "#AB3A4D", "#C86272", "#E6AEB6"]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Oxblood Night",
+        "canonical": "#13080C",
+        "tonalRamp": ["#050203", "#0A0407", "#13080C", "#1C0E15", "#24121A", "#3A1E29", "#523040", "#A5868F"]
+      },
+      "bg-light": {
+        "role": "neutral",
+        "displayName": "Rose Paper",
+        "canonical": "#F5EEEF",
+        "tonalRamp": ["#7D6169", "#A5868F", "#C2AAB0", "#D8C6CA", "#E5D7DA", "#ECE1E3", "#F5EEEF", "#FDF8F8"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Wine Surface",
+        "canonical": "#1C0E15",
+        "tonalRamp": ["#0A0407", "#13080C", "#170A10", "#1C0E15", "#24121A", "#3A1E29", "#523040", "#A5868F"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Rose Ink",
+        "canonical": "#F8EBEE",
+        "tonalRamp": ["#5A4148", "#7D6169", "#A5868F", "#D4B9C0", "#E5D2D7", "#F8EBEE", "#FCF4F5", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Bricolage Display",
+        "purpose": "Hero name and section headings only."
+      },
+      "body": {
+        "displayName": "Inter Body",
+        "purpose": "Reading copy, navigation, labels and interface text."
+      },
+      "serif": {
+        "displayName": "Instrument Italic",
+        "purpose": "Hero surname and one editorial pull quote."
+      },
+      "label": {
+        "displayName": "Tracked Label",
+        "purpose": "Small uppercase metadata and section labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-sm-dark",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.18)",
+        "purpose": "Subtle lift on small surfaces in the dark theme."
+      },
+      {
+        "name": "lifted-dark",
+        "value": "0 24px 60px -36px rgba(0, 0, 0, 0.55)",
+        "purpose": "Project card hover in the dark theme."
+      },
+      {
+        "name": "ambient-sm-light",
+        "value": "0 1px 2px rgba(11, 29, 22, 0.08)",
+        "purpose": "Subtle lift on small surfaces in the light theme."
+      },
+      {
+        "name": "lifted-light",
+        "value": "0 24px 60px -40px rgba(11, 29, 22, 0.35)",
+        "purpose": "Project card hover in the light theme."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "0.2s ease",
+        "purpose": "Default color, border and transform transition."
+      },
+      {
+        "name": "ease-reveal",
+        "value": "0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "One-time reveal of sections and timeline entries."
+      }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1100px" },
+      { "name": "tablet", "value": "980px" },
+      { "name": "mobile", "value": "720px" },
+      { "name": "small", "value": "420px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: wine ground, accent ink, small radius.",
+      "html": "<button class=\"ds-btn-primary\">Ver projetos</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11.5px 20.8px; border: 1px solid transparent; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font: 600 0.94rem/1 Inter, sans-serif; transition: background-color 0.2s ease, transform 0.2s ease; } .ds-btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: transparent ground with a strong hairline.",
+      "html": "<button class=\"ds-btn-outline\">Baixar currículo</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11.5px 20.8px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--text); font: 600 0.94rem/1 Inter, sans-serif; transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; } .ds-btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); } .ds-btn-outline:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill-shaped stack tag with a hairline and secondary ink.",
+      "html": "<span class=\"ds-chip\">React</span> <span class=\"ds-chip ds-chip-accent\">Design system</span>",
+      "css": ".ds-chip { display: inline-block; padding: 6.1px 12.5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-2); font: 400 0.8125rem/1.4 Inter, sans-serif; } .ds-chip-accent { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); background: var(--accent-soft); color: var(--accent); }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Media-led card with a hairline and a restrained hover lift.",
+      "html": "<article class=\"ds-project-card\"><div class=\"ds-project-media\"></div><div class=\"ds-project-body\"><h3>Stock360</h3><p>Descrição curta do projeto.</p><span class=\"ds-chip\">TypeScript</span></div></article>",
+      "css": ".ds-project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); transition: border-color 0.25s ease, box-shadow 0.25s ease; } .ds-project-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); } .ds-project-media { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--surface-2), var(--surface)); } .ds-project-body { padding: 24px; } .ds-project-body h3 { margin: 0 0 8px; font: 600 1.3rem/1.2 'Bricolage Grotesque', sans-serif; } .ds-project-body p { margin: 0 0 16px; color: var(--text-2); font: 400 0.95rem/1.6 Inter, sans-serif; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "refersTo": "language-switch",
+      "description": "Segmented PT/EN control with accent state.",
+      "html": "<div class=\"ds-lang\"><button aria-pressed=\"true\">PT</button><button aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang { display: inline-flex; gap: 0; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); } .ds-lang button { min-width: 2.35rem; padding: 0.28rem 0.55rem; border: 0; border-radius: 999px; background: transparent; color: var(--text-3); font: 600 0.72rem/1 Inter, sans-serif; letter-spacing: 0.06em; } .ds-lang button[aria-pressed=\"true\"] { background: var(--accent-soft); color: var(--accent); }"
+    },
+    {
+      "name": "Timeline Entry",
+      "kind": "custom",
+      "description": "Year column, hairline marker and a role/company body.",
+      "html": "<div class=\"ds-timeline\"><div class=\"ds-timeline-row\"><div class=\"ds-year\"><strong>2026</strong><span>jun — nov</span><small>Experiência anterior</small></div><span class=\"ds-marker\"></span><div class=\"ds-entry\"><h3>Front-End Júnior</h3><p>STi3 Sistemas</p><p>Atuação em front-end voltada ao desenvolvimento de interfaces.</p></div></div></div>",
+      "css": ".ds-timeline { padding: 24px 0; } .ds-timeline-row { display: grid; grid-template-columns: 8.5rem 2rem minmax(0, 1fr); align-items: start; } .ds-year { display: flex; flex-direction: column; gap: 6px; } .ds-year strong { font: 600 1.2rem/1.1 'Bricolage Grotesque', sans-serif; color: var(--text); } .ds-year span { color: var(--text-2); font: 400 0.85rem/1.4 Inter, sans-serif; } .ds-year small { color: var(--text-3); font: 600 0.75rem/1.4 Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; } .ds-marker { justify-self: center; width: 0.7rem; height: 0.7rem; margin-top: 0.4rem; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); } .ds-entry h3 { margin: 0; font: 600 1.4rem/1.2 'Bricolage Grotesque', sans-serif; color: var(--text); } .ds-entry p { margin: 8px 0 0; color: var(--text-2); font: 400 0.95rem/1.6 Inter, sans-serif; } .ds-entry p + p { color: var(--text-3); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Studio",
+    "overview": "A dark, wine-inked workspace: quiet, precise and technical without looking like a terminal costume. The page behaves like a well-organized product surface — generous negative space, hairline structure, one confident accent, and real work shown at scale. The light theme is a warm rose-paper reading mode, not an inversion: softer surfaces, deeper oxblood ink, the same wine accent darkened for contrast.",
+    "keyCharacteristics": [
+      "One wine accent against warm rose paper or deep oxblood ink.",
+      "Hairlines, alignment and rhythm create structure; shadows stay secondary.",
+      "Real project imagery and the portrait carry the page.",
+      "Bilingual, theme-aware and responsive at every size."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "The accent is used on roughly 10% of any screen or less. Its rarity is the point; it never becomes body copy or a decorative wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Floor Rule",
+        "body": "Body text stays at 4.5:1 or better and large text at 3:1 or better in both themes. Accent is never used for long body copy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Grotesque and sans carry the interface; serif appears once per page as an editorial accent, not as a second body face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Surfaces are flat by default. Elevation appears only as a response to state such as hover or focus.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do let real project screenshots and the portrait carry the page.",
+      "Do keep one accent for action, focus and a few data points.",
+      "Do use hairlines, alignment and rhythm to create structure.",
+      "Do label conceptual previews honestly.",
+      "Do keep copy in first person, specific and free of invented metrics."
+    ],
+    "donts": [
+      "Don't use gradient text, neon glow or glass panels as decoration.",
+      "Don't use identical icon-plus-title-plus-text cards as the page structure.",
+      "Don't put kicker labels above headings.",
+      "Don't invent company names, logos, testimonials, metrics or client claims.",
+      "Don't use monospace everywhere to signal \"developer\".",
+      "Don't allow horizontal overflow at 320px."
+    ]
+  }
+}

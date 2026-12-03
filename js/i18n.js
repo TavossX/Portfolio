@@ -1,95 +1,73 @@
-// Set default language or get from local storage
-let currentLang = localStorage.getItem("lang") || "pt-BR";
+(function () {
+  const supported = ["pt-BR", "en-US"];
+  let currentLang = null;
+  try {
+    currentLang = localStorage.getItem("lang");
+  } catch (error) {
+    currentLang = null;
+  }
+  if (!supported.includes(currentLang)) {
+    currentLang = "pt-BR";
+  }
 
-// Function to update texts based on current language
-function updateTexts() {
-  const elements = document.querySelectorAll("[data-i18n]");
-  elements.forEach((element) => {
-    const key = element.getAttribute("data-i18n");
-    if (translations[currentLang] && translations[currentLang][key]) {
-      // Check if it's an input/textarea to update placeholder
-      if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
-         // Not currently using inputs with placeholders, but good to have
-         element.placeholder = translations[currentLang][key];
-      } else {
-        element.innerHTML = translations[currentLang][key];
-      }
+  const metaSelectors = {
+    description: 'meta[name="description"]',
+    ogTitle: 'meta[property="og:title"]',
+    ogDescription: 'meta[property="og:description"]',
+  };
+
+  function setText(el, value) {
+    if (value != null) el.textContent = value;
+  }
+
+  function applyLanguage(lang) {
+    if (!supported.includes(lang)) return;
+    currentLang = lang;
+    const dict = window.translations[lang];
+
+    document.documentElement.lang = lang;
+    document.title = dict["site.title"];
+
+    const desc = document.querySelector(metaSelectors.description);
+    if (desc) desc.content = dict["site.description"];
+    const ogTitle = document.querySelector(metaSelectors.ogTitle);
+    if (ogTitle) ogTitle.content = dict["site.title"];
+    const ogDesc = document.querySelector(metaSelectors.ogDescription);
+    if (ogDesc) ogDesc.content = dict["site.description"];
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      setText(el, dict[el.dataset.i18n]);
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const value = dict[el.dataset.i18nAria];
+      if (value) el.setAttribute("aria-label", value);
+    });
+
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+      const value = dict[el.dataset.i18nAlt];
+      if (value) el.setAttribute("alt", value);
+    });
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
+
+    try {
+      localStorage.setItem("lang", lang);
+    } catch (error) {
+      /* storage unavailable: language still applies for this session */
     }
+    document.dispatchEvent(new CustomEvent("languagechange", { detail: { lang } }));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyLanguage(currentLang);
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
   });
 
-  // Update specific attributes like meta tags and title if needed
-  if (translations[currentLang]["site.title"]) {
-    document.title = translations[currentLang]["site.title"];
-  }
-  
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc && translations[currentLang]["site.description"]) {
-    metaDesc.content = translations[currentLang]["site.description"];
-  }
-
-  // Set html lang attribute
-  document.documentElement.lang = currentLang;
-
-  // Toggle active class on flag buttons if they exist
-  const brFlag = document.getElementById("lang-br");
-  const enFlag = document.getElementById("lang-en");
-  
-  if (brFlag && enFlag) {
-    if (currentLang === "pt-BR") {
-      brFlag.classList.add("opacity-100", "scale-110");
-      brFlag.classList.remove("opacity-50");
-      enFlag.classList.remove("opacity-100", "scale-110");
-      enFlag.classList.add("opacity-50");
-    } else {
-      enFlag.classList.add("opacity-100", "scale-110");
-      enFlag.classList.remove("opacity-50");
-      brFlag.classList.remove("opacity-100", "scale-110");
-      brFlag.classList.add("opacity-50");
-    }
-  }
-}
-
-// Function to change language
-function changeLanguage(lang) {
-  if (lang !== currentLang) {
-    currentLang = lang;
-    localStorage.setItem("lang", currentLang);
-    
-    const overlay = document.getElementById("lang-overlay");
-    if (overlay) {
-      // Show overlay (fade in)
-      overlay.classList.remove("opacity-0", "pointer-events-none");
-      overlay.classList.add("opacity-100");
-      
-      // Wait for fade in, then update texts
-      setTimeout(() => {
-        updateTexts();
-        
-        // Short delay to ensure DOM is updated before fading out
-        setTimeout(() => {
-          overlay.classList.remove("opacity-100");
-          overlay.classList.add("opacity-0", "pointer-events-none");
-        }, 150);
-      }, 300); // 300ms matches the duration-300 class
-    } else {
-      updateTexts();
-    }
-  }
-}
-
-// Initialize on DOM load
-document.addEventListener("DOMContentLoaded", () => {
-  // Initial update
-  updateTexts();
-
-  // Add event listeners to language buttons
-  const brFlag = document.getElementById("lang-br");
-  const enFlag = document.getElementById("lang-en");
-
-  if (brFlag) {
-    brFlag.addEventListener("click", () => changeLanguage("pt-BR"));
-  }
-  if (enFlag) {
-    enFlag.addEventListener("click", () => changeLanguage("en-US"));
-  }
-});
+  window.applyLanguage = applyLanguage;
+  window.getLanguage = () => currentLang;
+})();

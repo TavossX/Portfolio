@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="pontoiaTitle pontoiaDesc">
+  <title id="pontoiaTitle">PontoIA — prévia conceitual</title>
+  <desc id="pontoiaDesc">Ilustração de interface com registro de ponto por reconhecimento facial e validação geográfica.</desc>
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E85A6B" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#E85A6B" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#3A1E29" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#150A0F"/>
+  <rect width="1200" height="750" fill="url(#grid)" opacity=".5"/>
+  <ellipse cx="760" cy="120" rx="430" ry="260" fill="url(#glow)"/>
+
+  <g fill="#F8EBEE" font-family="Inter, Segoe UI, Arial, sans-serif">
+    <circle cx="92" cy="64" r="5" fill="#E85A6B"/>
+    <text x="108" y="70" font-size="17" font-weight="600" letter-spacing=".2">PontoIA</text>
+    <text x="108" y="92" font-size="12.5" fill="#A5868F">Registro de ponto inteligente</text>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <rect x="1010" y="44" width="112" height="34" rx="17" fill="#24121A" stroke="#3A1E29"/>
+    <circle cx="1030" cy="61" r="4" fill="#E85A6B"/>
+    <text x="1042" y="66" font-size="12" fill="#D4B9C0">Mobile-first</text>
+  </g>
+
+  <!-- phone -->
+  <g>
+    <rect x="96" y="128" width="392" height="556" rx="38" fill="#1C0E15" stroke="#523040" stroke-width="1.5"/>
+    <rect x="110" y="142" width="364" height="528" rx="28" fill="#170A10"/>
+    <rect x="252" y="152" width="80" height="9" rx="4.5" fill="#3A1E29"/>
+
+    <text x="140" y="212" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#A5868F" letter-spacing="1.6">ENTRADA</text>
+    <text x="140" y="276" font-family="Bricolage Grotesque, Inter, Segoe UI, Arial, sans-serif" font-size="62" font-weight="600" fill="#F8EBEE" letter-spacing="-2">09:42</text>
+    <text x="140" y="304" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" fill="#D4B9C0">Segunda, 02 de dezembro</text>
+
+    <rect x="140" y="332" width="304" height="196" rx="20" fill="#24121A" stroke="#3A1E29"/>
+    <g stroke="#E85A6B" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M162 354v-14h14"/>
+      <path d="M422 354v-14h-14"/>
+      <path d="M162 506v14h14"/>
+      <path d="M422 506v14h-14"/>
+    </g>
+    <circle cx="292" cy="408" r="42" fill="#2C1620"/>
+    <circle cx="292" cy="398" r="15" fill="#E85A6B" opacity=".85"/>
+    <path d="M264 450c4-20 16-30 28-30s24 10 28 30" fill="#E85A6B" opacity=".85"/>
+    <rect x="248" y="468" width="88" height="8" rx="4" fill="#523040"/>
+    <text x="140" y="556" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#A5868F">Reconhecimento facial</text>
+
+    <rect x="140" y="580" width="304" height="58" rx="14" fill="#E85A6B"/>
+    <text x="292" y="615" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1D0509">Confirmar registro</text>
+  </g>
+
+  <!-- map -->
+  <g>
+    <rect x="548" y="128" width="556" height="556" rx="30" fill="#1C0E15" stroke="#3A1E29"/>
+    <rect x="568" y="148" width="516" height="516" rx="22" fill="#170A10"/>
+    <g stroke="#2C1620" stroke-width="1.5">
+      <path d="M568 236h516M568 344h516M568 452h516M568 560h516"/>
+      <path d="M676 148v516M784 148v516M892 148v516M1000 148v516"/>
+      <path d="M568 400l150-120 90 80 160-140 116 110" stroke="#3A1E29" stroke-width="8"/>
+    </g>
+    <circle cx="836" cy="392" r="112" fill="#E85A6B" opacity=".06"/>
+    <circle cx="836" cy="392" r="112" fill="none" stroke="#E85A6B" stroke-width="2" stroke-dasharray="7 9" opacity=".7"/>
+    <circle cx="836" cy="392" r="26" fill="#E85A6B" opacity=".16"/>
+    <path d="M836 358c-13 0-23 10-23 23 0 17 23 37 23 37s23-20 23-37c0-13-10-23-23-23z" fill="#E85A6B"/>
+    <circle cx="836" cy="381" r="8" fill="#1D0509"/>
+
+    <g font-family="Inter, Segoe UI, Arial, sans-serif">
+      <rect x="592" y="174" width="186" height="46" rx="12" fill="#24121A" stroke="#3A1E29"/>
+      <circle cx="614" cy="197" r="5" fill="#E85A6B"/>
+      <text x="630" y="202" font-size="12.5" fill="#D4B9C0">Dentro da área</text>
+      <rect x="592" y="590" width="252" height="46" rx="12" fill="#24121A" stroke="#3A1E29"/>
+      <circle cx="614" cy="613" r="5" fill="#E85A6B"/>
+      <text x="630" y="618" font-size="12.5" fill="#D4B9C0">GPS validado no registro</text>
+      <rect x="900" y="590" width="164" height="46" rx="12" fill="#24121A" stroke="#3A1E29"/>
+      <text x="982" y="618" text-anchor="middle" font-size="12.5" fill="#D4B9C0">Sem hardware</text>
+    </g>
+  </g>
+
+  <text x="112" y="722" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#8B7077" letter-spacing=".6">PRÉVIA CONCEITUAL · INTERFACE ILUSTRATIVA</text>
+</svg>
